@@ -1,0 +1,1811 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <title>منصة التوظيف الرسمية – دبي</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="منصة التوظيف الرسمية في دبي لاستقبال طلبات التوظيف والتنسيق مع الجهات الرسمية لإصدار عروض العمل في دولة الإمارات." />
+  <style>
+    :root {
+      --color-bg: #0f1f3a;
+      --color-bg-soft: #16274a;
+      --color-card: #ffffff;
+      --color-gold: #d4a753;
+      --color-text-main: #0f1f3a;
+      --color-text-muted: #6f7a94;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.18);
+      --transition-fast: 0.25s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, #1b325f 0%, #0a1324 40%, #050710 100%);
+      color: #fff;
+      line-height: 1.7;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      background: linear-gradient(to bottom, rgba(5, 8, 18, 0.9), rgba(5, 8, 18, 0.4));
+      border-bottom: 1px solid rgba(212, 167, 83, 0.28);
+    }
+
+    .nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: radial-gradient(circle at 30% 10%, #ffe8b5 0%, #d4a753 36%, #8a6b31 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 16px 30px rgba(0, 0, 0, 0.55);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      inset: 18%;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      border-top-color: transparent;
+      border-right-color: transparent;
+      opacity: 0.7;
+    }
+
+    .brand-initials {
+      font-weight: 800;
+      font-size: 14px;
+      color: #0f1f3a;
+      letter-spacing: 0.03em;
+    }
+
+    .brand-text-main {
+      font-weight: 700;
+      font-size: 15px;
+      color: #ffffff;
+    }
+
+    .brand-text-sub {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: 4px;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      width: 0;
+      background: linear-gradient(90deg, #d4a753, #fbe0a8);
+      border-radius: 999px;
+      transition: width var(--transition-fast);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-primary,
+    .btn-outline {
+      font-size: 13px;
+      border-radius: 999px;
+      padding: 9px 18px;
+      border: none;
+      cursor: pointer;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast), color var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #d4a753, #f8e0ad);
+      color: #0f1f3a;
+      box-shadow: 0 10px 25px rgba(212, 167, 83, 0.45);
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 35px rgba(212, 167, 83, 0.6);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid rgba(212, 167, 83, 0.6);
+      color: #f5f5f5;
+    }
+
+    .btn-outline:hover {
+      background: rgba(212, 167, 83, 0.1);
+    }
+
+    main {
+      flex: 1;
+    }
+
+    .hero {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 40px 20px 32px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero-kicker {
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(11, 29, 67, 0.85);
+      border: 1px solid rgba(212, 167, 83, 0.5);
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 14px;
+    }
+
+    .hero-kicker-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #2fff8f 0%, #0bbf63 40%, #0b7241 100%);
+      box-shadow: 0 0 0 4px rgba(11, 191, 99, 0.18);
+    }
+
+    .hero-title {
+      font-size: clamp(26px, 5vw, 34px);
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+
+    .hero-subtitle {
+      font-size: 14px;
+      color: rgba(222, 230, 255, 0.9);
+      max-width: 460px;
+      margin-bottom: 18px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 11px;
+      color: rgba(200, 211, 245, 0.88);
+      margin-bottom: 22px;
+    }
+
+    .hero-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(8, 20, 48, 0.85);
+      border: 1px solid rgba(103, 121, 173, 0.5);
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .hero-secondary {
+      font-size: 11px;
+      color: rgba(177, 191, 230, 0.9);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .hero-secondary span {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .hero-secondary-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px dashed rgba(212, 167, 83, 0.6);
+      font-size: 10px;
+      color: rgba(243, 224, 185, 0.95);
+    }
+
+    .hero-right {
+      position: relative;
+    }
+
+    .hero-card {
+      background: linear-gradient(150deg, rgba(19, 34, 78, 0.96), rgba(5, 9, 24, 0.98));
+      border-radius: 22px;
+      padding: 20px 18px 18px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(164, 176, 216, 0.38);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(212, 167, 83, 0.22) 0, transparent 50%),
+        radial-gradient(circle at 100% 0%, rgba(112, 192, 255, 0.25) 0, transparent 48%);
+      opacity: 0.9;
+      mix-blend-mode: screen;
+    }
+
+    .hero-card-inner {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .hero-card-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #f8f4ea;
+    }
+
+    .hero-card-sub {
+      font-size: 11px;
+      color: rgba(218, 228, 255, 0.8);
+    }
+
+    .hero-card-pill {
+      font-size: 10px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(2, 8, 27, 0.8);
+      border: 1px solid rgba(212, 167, 83, 0.6);
+      color: rgba(250, 235, 209, 0.9);
+    }
+
+    .hero-card-steps {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .mini-step {
+      border-radius: 12px;
+      padding: 8px 9px;
+      background: rgba(8, 19, 50, 0.96);
+      border: 1px solid rgba(95, 110, 167, 0.6);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .mini-step-label {
+      font-size: 10px;
+      color: rgba(186, 201, 244, 0.9);
+    }
+
+    .mini-step-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
+      color: #fdfaf4;
+    }
+
+    .mini-step-tag {
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 9px;
+      background: rgba(6, 150, 104, 0.15);
+      color: #5cf0bb;
+      border: 1px solid rgba(92, 240, 187, 0.5);
+    }
+
+    .hero-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 4px;
+      font-size: 10px;
+      color: rgba(210, 220, 252, 0.9);
+    }
+
+    .hero-card-badge {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(205, 219, 255, 0.7);
+      background: rgba(6, 16, 48, 0.85);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-card-badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #42f7a3;
+      box-shadow: 0 0 0 4px rgba(66, 247, 163, 0.16);
+    }
+
+    .hero-card-meta {
+      font-size: 10px;
+      color: rgba(186, 201, 244, 0.9);
+    }
+
+    .hero-floating-pill {
+      position: absolute;
+      left: 50%;
+      bottom: -18px;
+      transform: translateX(-50%);
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(212, 167, 83, 1), rgba(255, 241, 214, 1));
+      color: #0f1f3a;
+      font-size: 10px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.85);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 26px 20px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .section-subtitle {
+      font-size: 12px;
+      color: rgba(199, 210, 235, 0.9);
+      max-width: 420px;
+    }
+
+    .pill-muted {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      color: rgba(209, 213, 219, 0.95);
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 20px;
+    }
+
+    .about-card {
+      background: rgba(12, 23, 55, 0.96);
+      border-radius: 20px;
+      padding: 18px 18px 16px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.9);
+    }
+
+    .about-card-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .about-card-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #e5e7eb;
+    }
+
+    .about-card-body {
+      font-size: 12px;
+      color: rgba(209, 213, 219, 0.95);
+      margin-bottom: 12px;
+    }
+
+    .about-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+    }
+
+    .about-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(55, 65, 81, 0.7);
+    }
+
+    .about-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      background: radial-gradient(circle, rgba(212, 167, 83, 0.08) 0%, transparent 60%);
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    .about-text-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: #f9fafb;
+      margin-bottom: 2px;
+    }
+
+    .about-text-sub {
+      font-size: 11px;
+      color: rgba(156, 163, 175, 0.96);
+    }
+
+    .about-side {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .about-side-card {
+      border-radius: 16px;
+      padding: 12px 13px;
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.98), rgba(3, 7, 18, 0.98));
+      border: 1px solid rgba(51, 65, 85, 0.9);
+      font-size: 11px;
+      color: rgba(209, 213, 219, 0.96);
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr);
+      gap: 20px;
+    }
+
+    .timeline {
+      border-radius: 20px;
+      padding: 18px 18px 10px;
+      background: rgba(15, 23, 42, 0.98);
+      border: 1px solid rgba(75, 85, 99, 0.9);
+      box-shadow: 0 20px 45px rgba(3, 7, 18, 0.95);
+    }
+
+    .timeline-step {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 10px;
+      position: relative;
+      padding-bottom: 12px;
+    }
+
+    .timeline-step:not(:last-child)::before {
+      content: "";
+      position: absolute;
+      right: 11px;
+      top: 20px;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, rgba(212, 167, 83, 0.85), transparent);
+    }
+
+    .timeline-bullet {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid rgba(212, 167, 83, 0.9);
+      background: radial-gradient(circle, #fef9c3 0%, #d4a753 55%, #854d0e 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: #0f172a;
+      box-shadow: 0 12px 30px rgba(212, 167, 83, 0.6);
+    }
+
+    .timeline-content-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: #f9fafb;
+    }
+
+    .timeline-content-text {
+      font-size: 11px;
+      color: rgba(156, 163, 175, 0.96);
+    }
+
+    .timeline-tagline {
+      margin-top: 10px;
+      font-size: 11px;
+      color: rgba(209, 213, 219, 0.95);
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(17, 24, 39, 0.92);
+      border: 1px dashed rgba(212, 167, 83, 0.65);
+    }
+
+    .process-side-card {
+      border-radius: 18px;
+      padding: 16px 16px 14px;
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.98), rgba(3, 7, 18, 0.98));
+      border: 1px solid rgba(75, 85, 99, 0.9);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.85);
+      font-size: 11px;
+      color: rgba(209, 213, 219, 0.96);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .process-side-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 11px;
+      color: rgba(156, 163, 175, 0.98);
+    }
+
+    .process-chip {
+      border-radius: 999px;
+      border: 1px solid rgba(212, 167, 83, 0.8);
+      padding: 4px 10px;
+      font-size: 10px;
+      color: rgba(252, 231, 194, 0.98);
+      background: rgba(24, 17, 7, 0.95);
+    }
+
+    .form-section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 26px 20px 30px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr);
+      gap: 24px;
+      align-items: flex-start;
+    }
+
+    .form-intro {
+      color: #e5e7eb;
+      font-size: 13px;
+    }
+
+    .form-intro h2 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .form-intro p {
+      font-size: 12px;
+      color: rgba(209, 213, 219, 0.95);
+      margin-bottom: 10px;
+    }
+
+    .form-intro-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+      font-size: 11px;
+    }
+
+    .form-intro-list li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .form-intro-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #bbf7d0 0%, #16a34a 60%, #166534 100%);
+      box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.18);
+    }
+
+    .form-badge {
+      margin-top: 12px;
+      font-size: 10px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(34, 197, 94, 0.8);
+      background: rgba(22, 101, 52, 0.95);
+      color: #dcfce7;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .form-wrapper {
+      background: rgba(15, 23, 42, 0.99);
+      border-radius: 22px;
+      padding: 20px 16px 18px;
+      border: 1px solid rgba(148, 163, 184, 0.9);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .form-wrapper::before {
+      content: "";
+      position: absolute;
+      inset: -25%;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(212, 167, 83, 0.16) 0, transparent 42%),
+        radial-gradient(circle at 110% 10%, rgba(96, 165, 250, 0.18) 0, transparent 46%);
+      opacity: 0.9;
+      mix-blend-mode: screen;
+    }
+
+    .form-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 9px;
+    }
+
+    .form-group {
+      margin-bottom: 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    label {
+      font-size: 11px;
+      color: rgba(226, 232, 240, 0.98);
+    }
+
+    .required {
+      color: #f97316;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.85);
+      background: rgba(15, 23, 42, 0.98);
+      color: #e5e7eb;
+      font-size: 11px;
+      outline: none;
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast), transform var(--transition-fast);
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: rgba(148, 163, 184, 0.8);
+      font-size: 11px;
+    }
+
+    textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    input[type="file"] {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 12px;
+      border: 1px dashed rgba(148, 163, 184, 0.9);
+      background: rgba(15, 23, 42, 0.98);
+      color: rgba(226, 232, 240, 0.96);
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: #d4a753;
+      box-shadow: 0 0 0 1px rgba(212, 167, 83, 0.8), 0 0 18px rgba(212, 167, 83, 0.4);
+      background: rgba(15, 23, 42, 1);
+    }
+
+    input:valid:not(:placeholder-shown),
+    textarea:valid:not(:placeholder-shown) {
+      border-color: rgba(22, 163, 74, 0.9);
+      box-shadow: 0 0 0 1px rgba(22, 163, 74, 0.7);
+    }
+
+    .small {
+      font-size: 10px;
+      color: rgba(148, 163, 184, 0.98);
+    }
+
+    .agreement {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-top: 4px;
+      font-size: 10px;
+      color: rgba(209, 213, 219, 0.96);
+    }
+
+    .agreement input[type="checkbox"] {
+      margin-top: 2px;
+      width: 14px;
+      height: 14px;
+      accent-color: #d4a753;
+      cursor: pointer;
+    }
+
+    .error-message {
+      font-size: 10px;
+      color: #fecaca;
+      margin-top: 2px;
+      display: none;
+    }
+
+    .error input,
+    .error select,
+    .error textarea {
+      border-color: #f97373;
+      box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.7);
+    }
+
+    .error .error-message {
+      display: block;
+    }
+
+    .form-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+      font-size: 10px;
+      color: rgba(148, 163, 184, 0.96);
+      flex-wrap: wrap;
+    }
+
+    .trust-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .trust-pill {
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.9);
+      background: rgba(15, 23, 42, 0.98);
+      font-size: 10px;
+      color: rgba(209, 213, 219, 0.98);
+    }
+
+    .btn-submit {
+      border-radius: 999px;
+      padding: 8px 20px;
+      border: none;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      background: linear-gradient(135deg, #d4a753, #fef3c7);
+      color: #0f1f3a;
+      box-shadow: 0 10px 26px rgba(212, 167, 83, 0.65);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 36px rgba(212, 167, 83, 0.85);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.6;
+      cursor: wait;
+      box-shadow: none;
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 20px;
+    }
+
+    .why-card {
+      border-radius: 20px;
+      padding: 16px 16px 14px;
+      background: rgba(15, 23, 42, 0.98);
+      border: 1px solid rgba(75, 85, 99, 0.9);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.9);
+      font-size: 11px;
+      color: rgba(209, 213, 219, 0.98);
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .badge {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 167, 83, 0.9);
+      color: rgba(252, 231, 194, 0.98);
+      background: rgba(24, 17, 7, 0.96);
+      font-size: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.2);
+    }
+
+    .why-list {
+      margin-top: 10px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .why-item {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .why-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      background: rgba(15, 23, 42, 0.96);
+    }
+
+    .why-text {
+      font-size: 11px;
+      color: rgba(209, 213, 219, 0.98);
+    }
+
+    .footer {
+      margin-top: 18px;
+      border-top: 1px solid rgba(55, 65, 81, 0.9);
+      background: radial-gradient(circle at top, #111827 0%, #020617 100%);
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 20px 22px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 16px;
+      font-size: 11px;
+      color: rgba(156, 163, 175, 0.98);
+    }
+
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+      align-items: center;
+    }
+
+    .footer-links a {
+      color: rgba(209, 213, 219, 0.98);
+    }
+
+    .footer-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(75, 85, 99, 0.9);
+      color: rgba(209, 213, 219, 0.98);
+      background: rgba(15, 23, 42, 0.98);
+    }
+
+    .whatsapp-fab {
+      position: fixed;
+      bottom: 18px;
+      left: 18px;
+      z-index: 40;
+    }
+
+    .whatsapp-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: #22c55e;
+      color: #022c22;
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: 0 15px 40px rgba(22, 163, 74, 0.65);
+      cursor: pointer;
+      border: none;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+    }
+
+    .whatsapp-button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 20px 50px rgba(22, 163, 74, 0.85);
+      background: #16a34a;
+    }
+
+    .whatsapp-icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #f9fafb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+    }
+
+    .success-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(18px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 60;
+    }
+
+    .success-card {
+      background: #0f172a;
+      border-radius: 20px;
+      padding: 22px 20px 18px;
+      max-width: 360px;
+      width: calc(100% - 40px);
+      border: 1px solid rgba(34, 197, 94, 0.6);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.95);
+      text-align: center;
+      color: #e5e7eb;
+      animation: scaleIn 0.4s ease;
+    }
+
+    .success-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      margin: 0 auto 10px;
+      border: 2px solid #22c55e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #22c55e;
+      font-size: 20px;
+      box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.2);
+    }
+
+    .success-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .success-text {
+      font-size: 12px;
+      color: rgba(209, 213, 219, 0.96);
+      margin-bottom: 14px;
+    }
+
+    .success-close {
+      border-radius: 999px;
+      padding: 7px 16px;
+      border: none;
+      font-size: 12px;
+      cursor: pointer;
+      background: #e5e7eb;
+      color: #020617;
+      font-weight: 600;
+    }
+
+    @keyframes scaleIn {
+      from {
+        opacity: 0;
+        transform: scale(0.94);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @media (max-width: 960px) {
+      .hero {
+        grid-template-columns: minmax(0, 1.15fr);
+      }
+
+      .hero-right {
+        order: -1;
+      }
+
+      .form-section {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .form-intro {
+        order: -1;
+      }
+
+      .about-grid,
+      .process-grid,
+      .why-grid,
+      .footer-inner {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        padding-top: 28px;
+      }
+
+      .hero-buttons {
+        width: 100%;
+      }
+
+      .btn-primary,
+      .btn-outline {
+        flex: 1;
+        text-align: center;
+        justify-content: center;
+      }
+
+      .form-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .footer-links {
+        justify-content: flex-start;
+      }
+
+      .whatsapp-fab {
+        left: 12px;
+        bottom: 12px;
+      }
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    section,
+    .form-section {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    section.visible,
+    .form-section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <nav class="nav">
+      <div class="brand">
+        <div class="brand-mark">
+          <div class="brand-initials">DR</div>
+        </div>
+        <div>
+          <div class="brand-text-main">Dubai Recruitment Platform</div>
+          <div class="brand-text-sub">منصة التوظيف الرسمية – دبي</div>
+        </div>
+      </div>
+      <div class="nav-links">
+        <a href="#about">دورنا</a>
+        <a href="#process">خطوات التوظيف</a>
+        <a href="#form">نموذج التقديم</a>
+        <a href="#why-us">لماذا نحن</a>
+      </div>
+      <div class="nav-cta">
+        <button class="btn-outline" type="button" onclick="document.getElementById('application-form').scrollIntoView({behavior:'smooth'})">
+          استشارة أولية
+        </button>
+        <button class="btn-primary" type="button" onclick="document.getElementById('application-form').scrollIntoView({behavior:'smooth'})">
+          قدّم الآن
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div>
+        <div class="hero-kicker">
+          <span class="hero-kicker-dot"></span>
+          منصة توظيف رسمية وفق قوانين دولة الإمارات
+        </div>
+        <h1 class="hero-title">منصة التوظيف الرسمية – دبي</h1>
+        <p class="hero-subtitle">
+          قدّم بياناتك المهنية من خلال نموذج واحد متكامل، وفريقنا يتولى مراجعة الملف والتنسيق مع الجهات الرسمية في دولة الإمارات لإصدار عروض العمل وتصاريح العمل القانونية.
+        </p>
+        <div class="hero-meta">
+          <div class="hero-meta-item">دبي · الإمارات العربية المتحدة</div>
+          <div class="hero-meta-item">إجراءات رسمية فقط · بدون رسوم على المتقدم</div>
+        </div>
+        <div class="hero-buttons">
+          <button class="btn-primary" type="button" onclick="document.getElementById('application-form').scrollIntoView({behavior:'smooth'})">
+            قدّم الآن
+          </button>
+          <button class="btn-outline" type="button" onclick="document.getElementById('process').scrollIntoView({behavior:'smooth'})">
+            تعرّف على خطوات التوظيف
+          </button>
+        </div>
+        <div class="hero-secondary">
+          <span class="hero-secondary-badge">متوافق مع معايير التوظيف في دولة الإمارات</span>
+          <span>لا تُدفع أي رسوم مقابل التقديم أو التسجيل.</span>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="hero-card">
+          <div class="hero-card-inner">
+            <div class="hero-card-header">
+              <div>
+                <div class="hero-card-title">ملخص طلب التوظيف</div>
+                <div class="hero-card-sub">سيتم مراجعة ملفك خلال ٣–٧ أيام عمل.</div>
+              </div>
+              <div class="hero-card-pill">إجراءات رسمية فقط</div>
+            </div>
+            <div class="hero-card-steps">
+              <div class="mini-step">
+                <div class="mini-step-label">الملف الشخصي</div>
+                <div class="mini-step-main">
+                  <span>البيانات الأساسية</span>
+                  <span class="mini-step-tag">مطلوب</span>
+                </div>
+              </div>
+              <div class="mini-step">
+                <div class="mini-step-label">المستندات</div>
+                <div class="mini-step-main">
+                  <span>السيرة الذاتية + مرفقات</span>
+                  <span class="mini-step-tag">آمن</span>
+                </div>
+              </div>
+              <div class="mini-step">
+                <div class="mini-step-label">التواصل</div>
+                <div class="mini-step-main">
+                  <span>بريد إلكتروني / واتساب</span>
+                  <span class="mini-step-tag">خلال ٧ أيام</span>
+                </div>
+              </div>
+              <div class="mini-step">
+                <div class="mini-step-label">النتيجة</div>
+                <div class="mini-step-main">
+                  <span>عرض عمل أو تحديث حالة</span>
+                  <span class="mini-step-tag">رسمي</span>
+                </div>
+              </div>
+            </div>
+            <div class="hero-card-footer">
+              <div class="hero-card-badge">
+                <span class="hero-card-badge-dot"></span>
+                ملفات محفوظة بسرية تامة وفق سياسات الخصوصية في دولة الإمارات
+              </div>
+              <div class="hero-card-meta">لا توجد رسوم على الباحث عن عمل.</div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-floating-pill">
+          <span>ابدأ الآن بخطوة واحدة · نموذج تقديم موحّد</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">دورنا في عملية التوظيف</h2>
+          <p class="section-subtitle">
+            نعمل كحلقة وصل موثوقة بين الباحث عن عمل والجهات الرسمية في دولة الإمارات، مع التركيز على الدقة والالتزام الكامل بالأنظمة والقوانين المعمول بها في الدولة.
+          </p>
+        </div>
+        <div class="pill-muted">شركة توظيف مرخّصة · إجراءات رسمية</div>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-card">
+          <div class="about-card-header">
+            <div>
+              <div class="about-card-title">كيف ندير طلبك الوظيفي؟</div>
+            </div>
+          </div>
+          <div class="about-card-body">
+            يقوم فريق التوظيف بمراجعة جميع الطلبات الواردة عبر المنصة، والتأكد من اكتمال البيانات والمستندات، ثم مطابقتها مع الفرص المتاحة لدى شركائنا في دولة الإمارات.
+          </div>
+          <div class="about-list">
+            <div class="about-item">
+              <div class="about-icon">📥</div>
+              <div>
+                <div class="about-text-title">استقبال الطلبات</div>
+                <div class="about-text-sub">استقبال نموذج التقديم والمستندات عبر منصة إلكترونية آمنة.</div>
+              </div>
+            </div>
+            <div class="about-item">
+              <div class="about-icon">🔎</div>
+              <div>
+                <div class="about-text-title">مراجعة البيانات</div>
+                <div class="about-text-sub">تدقيق السيرة الذاتية، الخبرات، والبيانات الشخصية للتأكد من مطابقتها للوظائف المتاحة.</div>
+              </div>
+            </div>
+            <div class="about-item">
+              <div class="about-icon">🤝</div>
+              <div>
+                <div class="about-text-title">التنسيق مع الجهات الرسمية</div>
+                <div class="about-text-sub">التواصل مع الشركات والجهات الرسمية داخل دولة الإمارات لإطلاق عروض عمل قانونية.</div>
+              </div>
+            </div>
+            <div class="about-item">
+              <div class="about-icon">📄</div>
+              <div>
+                <div class="about-text-title">إصدار عروض وتراخيص</div>
+                <div class="about-text-sub">متابعة إجراءات عرض العمل وتصريح العمل والإقامة وفق الأطر النظامية.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-side">
+          <div class="about-side-card">
+            يعمل فريقنا بخبرة في سوق العمل الإماراتي، مع فهم كامل للمتطلبات القانونية والإجرائية الخاصة بالتعيين واستقدام الكفاءات من داخل الدولة وخارجها.
+          </div>
+          <div class="about-side-card">
+            الهدف هو تسهيل رحلتك المهنية، من مرحلة التقديم وحتى استلام عرض العمل الرسمي، مع تحديثات واضحة خلال كل مرحلة من مراحل التوظيف.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="process">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">خطوات عملية التوظيف</h2>
+          <p class="section-subtitle">
+            عملية بسيطة وواضحة، مصممة لتمنحك رؤية كاملة لمسار طلبك من لحظة إرساله وحتى صدور عرض العمل وتصريح العمل في دولة الإمارات.
+          </p>
+        </div>
+        <div class="pill-muted">٤ خطوات رئيسية · متابعة مستمرة</div>
+      </div>
+
+      <div class="process-grid">
+        <div class="timeline">
+          <div class="timeline-step">
+            <div class="timeline-bullet">١</div>
+            <div>
+              <div class="timeline-content-title">تقديم الطلب</div>
+              <div class="timeline-content-text">
+                تعبئة نموذج التقديم الإلكتروني وإرفاق السيرة الذاتية والمستندات المطلوبة عبر المنصة.
+              </div>
+            </div>
+          </div>
+          <div class="timeline-step">
+            <div class="timeline-bullet">٢</div>
+            <div>
+              <div class="timeline-content-title">مراجعة الملف</div>
+              <div class="timeline-content-text">
+                يقوم فريق مختص بمراجعة بياناتك وخبراتك ومقارنتها مع الفرص المتاحة لدى شركائنا.
+              </div>
+            </div>
+          </div>
+          <div class="timeline-step">
+            <div class="timeline-bullet">٣</div>
+            <div>
+              <div class="timeline-content-title">التواصل</div>
+              <div class="timeline-content-text">
+                يتم التواصل معك عبر البريد الإلكتروني أو الهاتف/الواتساب لمناقشة تفاصيل إضافية أو ترتيب مقابلة.
+              </div>
+            </div>
+          </div>
+          <div class="timeline-step">
+            <div class="timeline-bullet">٤</div>
+            <div>
+              <div class="timeline-content-title">إصدار عرض العمل وتصريح العمل</div>
+              <div class="timeline-content-text">
+                بعد اعتماد الملف، يتم التنسيق مع الجهة الرسمية لإصدار عرض العمل وتصريح العمل وفق أنظمة دولة الإمارات.
+              </div>
+            </div>
+          </div>
+          <div class="timeline-tagline">
+            يمكنك متابعة طلبك في أي وقت من خلال التواصل مع فريق الدعم، مع تحديثات حول حالة الملف والمرحلة الحالية.
+          </div>
+        </div>
+
+        <div class="process-side-card">
+          <div>ما الذي نحتاجه منك؟</div>
+          <div class="process-side-row">
+            <span>بيانات شخصية ووسائل تواصل دقيقة</span>
+            <span class="process-chip">خطوة أساسية</span>
+          </div>
+          <div class="process-side-row">
+            <span>سيرة ذاتية محدثة باللغة العربية أو الإنجليزية</span>
+          </div>
+          <div class="process-side-row">
+            <span>توضيح التخصص، عدد سنوات الخبرة، والراتب المتوقع</span>
+          </div>
+          <div class="process-side-row">
+            <span>نسخ من الشهادات أو المستندات الداعمة (إن وجدت)</span>
+          </div>
+          <div class="process-side-row">
+            <span>الالتزام بتقديم معلومات صحيحة ودقيقة طوال عملية التوظيف</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="form-section" id="form">
+      <div class="form-intro">
+        <h2>نموذج تقديم طلب التوظيف</h2>
+        <p>
+          الرجاء تعبئة البيانات التالية بدقة، حيث سيتم اعتمادها في مراحل مطابقة الوظائف والتنسيق مع الجهات الرسمية في دولة الإمارات. جميع الحقول المشار إليها بأنها مطلوبة يجب استكمالها قبل إرسال النموذج.
+        </p>
+        <ul class="form-intro-list">
+          <li><span class="form-intro-dot"></span>لا توجد أي رسوم على المتقدم لطلب التوظيف من خلال هذه المنصة.</li>
+          <li><span class="form-intro-dot"></span>يتم الاحتفاظ ببياناتك بسرية تامة وفق سياسة الخصوصية المعمول بها.</li>
+          <li><span class="form-intro-dot"></span>سيتم التواصل معك فقط عبر القنوات الرسمية (بريد إلكتروني، هاتف، أو واتساب).</li>
+        </ul>
+        <div class="form-badge">
+          <span>✅</span>
+          <span>طلبات التوظيف تمر عبر إجراءات رسمية فقط داخل دولة الإمارات.</span>
+        </div>
+      </div>
+
+      <div class="form-wrapper">
+        <div class="form-inner">
+          <form id="application-form" novalidate>
+            <div class="form-row">
+              <div class="form-group" data-field="fullName">
+                <label for="fullName">الاسم الكامل <span class="required">*</span></label>
+                <input id="fullName" name="fullName" type="text" placeholder="اكتب اسمك كما في جواز السفر" required minlength="3" />
+                <div class="error-message">الرجاء إدخال الاسم الكامل.</div>
+              </div>
+              <div class="form-group" data-field="email">
+                <label for="email">البريد الإلكتروني <span class="required">*</span></label>
+                <input id="email" name="email" type="email" placeholder="example@email.com" required />
+                <div class="error-message">الرجاء إدخال بريد إلكتروني صالح.</div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group" data-field="phone">
+                <label for="phone">رقم الهاتف/الجوال <span class="required">*</span></label>
+                <input id="phone" name="phone" type="tel" placeholder="مثال: +9715XXXXXXXX" required />
+                <div class="error-message">الرجاء إدخال رقم هاتف صحيح مع رمز الدولة.</div>
+              </div>
+              <div class="form-group" data-field="nationality">
+                <label for="nationality">الجنسية <span class="required">*</span></label>
+                <input id="nationality" name="nationality" type="text" placeholder="مثال: مصري، أردني، مغربي..." required />
+                <div class="error-message">الرجاء إدخال الجنسية.</div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group" data-field="currentCountry">
+                <label for="currentCountry">الدولة الحالية للإقامة <span class="required">*</span></label>
+                <input id="currentCountry" name="currentCountry" type="text" placeholder="مثال: الإمارات، السعودية، مصر..." required />
+                <div class="error-message">الرجاء إدخال الدولة الحالية.</div>
+              </div>
+              <div class="form-group" data-field="position">
+                <label for="position">المسمى الوظيفي المرغوب <span class="required">*</span></label>
+                <input id="position" name="position" type="text" placeholder="مثال: محاسب، مهندس برمجيات، ممرض..." required />
+                <div class="error-message">الرجاء توضيح المسمى الوظيفي المطلوب.</div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group" data-field="experience">
+                <label for="experience">عدد سنوات الخبرة <span class="required">*</span></label>
+                <input id="experience" name="experience" type="number" min="0" max="40" placeholder="مثال: 3" required />
+                <div class="error-message">الرجاء إدخال عدد سنوات الخبرة (يمكن كتابة 0 لحديثي التخرج).</div>
+              </div>
+              <div class="form-group" data-field="salary">
+                <label for="salary">الراتب المتوقع (بالدرهم) <span class="required">*</span></label>
+                <input id="salary" name="salary" type="number" min="0" placeholder="مثال: 8000" required />
+                <div class="error-message">الرجاء إدخال الراتب المتوقع بالدرهم الإماراتي.</div>
+              </div>
+            </div>
+
+            <div class="form-group" data-field="cityPreference">
+              <label for="cityPreference">تفضيل المدينة داخل دولة الإمارات <span class="required">*</span></label>
+              <select id="cityPreference" name="cityPreference" required>
+                <option value="">اختر المدينة المفضلة</option>
+                <option value="Dubai">دبي</option>
+                <option value="Abu Dhabi">أبوظبي</option>
+                <option value="Sharjah">الشارقة</option>
+                <option value="No preference">لا أفضلية محددة</option>
+              </select>
+              <div class="error-message">الرجاء اختيار تفضيل المدينة.</div>
+            </div>
+
+            <div class="form-group" data-field="bio">
+              <label for="bio">نبذة قصيرة عنك <span class="required">*</span></label>
+              <textarea id="bio" name="bio" placeholder="اكتب ملخصاً موجزاً عن خبراتك، مهاراتك، والقطاعات التي ترغب بالعمل فيها." required minlength="20"></textarea>
+              <div class="error-message">الرجاء كتابة نبذة قصيرة لا تقل عن ٢٠ كلمة.</div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group" data-field="cv">
+                <label for="cv">رفع السيرة الذاتية (PDF, DOC, DOCX) <span class="required">*</span></label>
+                <input id="cv" name="cv" type="file" accept=".pdf,.doc,.docx" required />
+                <div class="small">تأكد من أن الملف محدث وبلغة واضحة.</div>
+                <div class="error-message">الرجاء إرفاق ملف السيرة الذاتية بصيغة مسموح بها.</div>
+              </div>
+              <div class="form-group" data-field="extraDocs">
+                <label for="extraDocs">مستندات إضافية (اختياري)</label>
+                <input id="extraDocs" name="extraDocs" type="file" multiple />
+                <div class="small">يمكن إرفاق شهادات، دورات تدريبية، أو أي مستند داعم.</div>
+              </div>
+            </div>
+
+            <div class="agreement" data-field="agreement">
+              <input id="agreement" name="agreement" type="checkbox" required />
+              <label for="agreement">
+                أقر بأن جميع البيانات الواردة في هذا النموذج صحيحة ودقيقة، وأوافق على استخدامها لأغراض التوظيف والتنسيق مع الجهات الرسمية في دولة الإمارات وفق سياسة الخصوصية المعتمدة.
+                <div class="error-message">الرجاء الموافقة على الشروط قبل إرسال الطلب.</div>
+              </label>
+            </div>
+
+            <div class="form-footer">
+              <div class="trust-row">
+                <div class="trust-pill">لا تُفرض أي رسوم على تقديم طلب التوظيف.</div>
+                <div class="trust-pill">إجراءات رسمية فقط وفق قوانين دولة الإمارات.</div>
+              </div>
+              <button class="btn-submit" type="submit">
+                <span>إرسال الطلب</span>
+                <span>↗</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="why-us">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">لماذا تختار منصتنا للتوظيف؟</h2>
+          <p class="section-subtitle">
+            تصميم المنصة، نموذج التقديم، وعمليات المراجعة تم بناؤها لتوفير تجربة وثيقة وموثوقة للباحثين عن عمل والشركات الشريكة في دولة الإمارات.
+          </p>
+        </div>
+        <div class="pill-muted">موثوقية · شفافية · التزام</div>
+      </div>
+
+      <div class="why-grid">
+        <div class="why-card">
+          <div>ثقة وشفافية في كل خطوة</div>
+          <div class="badge-row">
+            <div class="badge">
+              <span class="badge-dot"></span>
+              لا رسوم للتقديم أو التسجيل
+            </div>
+            <div class="badge">
+              <span class="badge-dot"></span>
+              إجراءات حكومية رسمية فقط
+            </div>
+            <div class="badge">
+              <span class="badge-dot"></span>
+              حماية كاملة لبيانات المتقدم
+            </div>
+          </div>
+          <div class="why-list">
+            <div class="why-item">
+              <div class="why-icon">🛡</div>
+              <div class="why-text">سياسة خصوصية واضحة تضمن حماية بياناتك الشخصية وعدم مشاركتها إلا مع الجهات المعنية بالتوظيف.</div>
+            </div>
+            <div class="why-item">
+              <div class="why-icon">📜</div>
+              <div class="why-text">التزام تام بأن جميع العروض الصادرة عبر المنصة هي عروض رسمية متوافقة مع أنظمة دولة الإمارات.</div>
+            </div>
+            <div class="why-item">
+              <div class="why-icon">🌐</div>
+              <div class="why-text">دعم للمتقدمين من داخل الإمارات وخارجها مع مراعاة اختلاف المتطلبات والإجراءات النظامية لكل حالة.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="why-card">
+          <div>تجربة تقديم مريحة ومخصصة</div>
+          <div class="why-list">
+            <div class="why-item">
+              <div class="why-icon">✅</div>
+              <div class="why-text">نموذج واحد متكامل يجمع كافة البيانات الأساسية لتوفير تجربة تقديم سريعة ومنظمة.</div>
+            </div>
+            <div class="why-item">
+              <div class="why-icon">📲</div>
+              <div class="why-text">منصة متجاوبة بالكامل، يمكنك التقديم من الهاتف المحمول أو الحاسوب بسهولة.</div>
+            </div>
+            <div class="why-item">
+              <div class="why-icon">🤝</div>
+              <div class="why-text">فريق متابعة يساعدك في حال وجود استفسارات حول حالة الطلب أو المستندات المطلوبة.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div>منصة التوظيف الرسمية – دبي</div>
+        <div>جميع الحقوق محفوظة &copy; <span id="year"></span>. يتم استخدام بياناتك فقط لأغراض التوظيف الرسمية داخل دولة الإمارات العربية المتحدة.</div>
+      </div>
+      <div class="footer-links">
+        <span class="footer-badge">لا رسوم على الباحث عن عمل</span>
+        <a href="mailto:careers@example.com">البريد: careers@example.com</a>
+        <a href="tel:+971500000000">الهاتف: +971 50 000 0000</a>
+        <a href="#top">سياسة الخصوصية</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<div class="whatsapp-fab">
+  <button class="whatsapp-button" type="button" onclick="window.open('https://wa.me/971500000000','_blank')">
+    <div class="whatsapp-icon">💬</div>
+    <span>تواصل عبر واتساب</span>
+  </button>
+</div>
+
+<div class="success-overlay" id="success-overlay">
+  <div class="success-card">
+    <div class="success-icon">✓</div>
+    <div class="success-title">تم استلام طلبك بنجاح</div>
+    <div class="success-text">
+      شكرًا لتقديم طلب التوظيف عبر منصتنا. سيتم مراجعة ملفك والتواصل معك في حال توفر فرصة مناسبة ضمن حدود دولة الإمارات.
+    </div>
+    <button class="success-close" type="button" onclick="closeSuccess()">إغلاق</button>
+  </div>
+</div>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.15 }
+  );
+
+  document.querySelectorAll("section, .form-section").forEach((section) => {
+    observer.observe(section);
+  });
+
+  const form = document.getElementById("application-form");
+
+  function validateField(group) {
+    const input = group.querySelector("input, textarea, select");
+    if (!input) return true;
+
+    let valid = true;
+
+    if (input.type === "checkbox") {
+      valid = input.checked;
+    } else if (input.type === "file") {
+      if (input.required && !input.files.length) {
+        valid = false;
+      } else if (input.id === "cv" && input.files.length) {
+        const allowed = ["application/pdf", "application/msword", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"];
+        valid = Array.from(input.files).every((file) => allowed.includes(file.type));
+      }
+    } else {
+      if (input.required && !input.value.trim()) {
+        valid = false;
+      }
+      if (valid && input.type === "email") {
+        const re = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+        valid = re.test(input.value.trim());
+      }
+      if (valid && input.id === "experience") {
+        const v = parseInt(input.value, 10);
+        valid = !isNaN(v) && v >= 0 && v <= 40;
+      }
+      if (valid && input.id === "salary") {
+        const v = parseInt(input.value, 10);
+        valid = !isNaN(v) && v >= 0;
+      }
+      if (valid && input.id === "bio") {
+        valid = input.value.trim().split(/\s+/).length >= 4;
+      }
+    }
+
+    if (!valid) {
+      group.classList.add("error");
+    } else {
+      group.classList.remove("error");
+    }
+
+    return valid;
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    const groups = form.querySelectorAll("[data-field]");
+    let allValid = true;
+
+    groups.forEach((group) => {
+      const v = validateField(group);
+      if (!v) allValid = false;
+    });
+
+    if (!allValid) {
+      const firstError = form.querySelector(".error input, .error select, .error textarea");
+      if (firstError) firstError.focus();
+      return;
+    }
+
+    const submitBtn = form.querySelector(".btn-submit");
+    submitBtn.disabled = true;
+
+    setTimeout(() => {
+      form.reset();
+      submitBtn.disabled = false;
+      openSuccess();
+    }, 800);
+  });
+
+  form.querySelectorAll("input, textarea, select").forEach((input) => {
+    const group = input.closest("[data-field]");
+    if (!group) return;
+
+    input.addEventListener("blur", () => validateField(group));
+    if (input.type === "file" || input.type === "checkbox" || input.tagName === "SELECT") {
+      input.addEventListener("change", () => validateField(group));
+    } else {
+      input.addEventListener("input", () => group.classList.remove("error"));
+    }
+  });
+
+  function openSuccess() {
+    const overlay = document.getElementById("success-overlay");
+    overlay.style.display = "flex";
+  }
+
+  function closeSuccess() {
+    const overlay = document.getElementById("success-overlay");
+    overlay.style.display = "none";
+  }
+</script>
+</body>
+</html>
